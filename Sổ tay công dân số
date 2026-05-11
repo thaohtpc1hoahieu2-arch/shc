@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sổ tay công dân số - Tiểu học Hòa Hiếu 2</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Quicksand', sans-serif; background-color: #f1f5f9; }
+        .page { 
+            background: white; 
+            border-radius: 20px; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05); 
+            padding: 2rem; 
+            margin-bottom: 2rem; 
+            border: 1px solid #e2e8f0;
+        }
+        .header-title { color: #0369a1; border-bottom: 3px solid #e0f2fe; margin-bottom: 1.5rem; padding-bottom: 0.5rem; font-weight: 700; text-transform: uppercase; }
+        input[type="text"], textarea { width: 100%; border: none; border-bottom: 2px dashed #cbd5e1; outline: none; background: transparent; padding: 8px 0; transition: 0.3s; font-size: 1rem; }
+        input[type="text"]:focus, textarea:focus { border-bottom-color: #0ea5e9; border-bottom-style: solid; }
+        .mission-box { background: #fffbeb; border-left: 5px solid #f59e0b; padding: 1.25rem; margin-top: 1rem; border-radius: 8px; }
+        
+        #toast {
+            visibility: hidden; min-width: 300px; background-color: #1e293b; color: #fff;
+            text-align: center; border-radius: 12px; padding: 16px; position: fixed;
+            z-index: 100; left: 50%; bottom: 40px; transform: translateX(-50%);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        #toast.show { visibility: visible; animation: fadein 0.5s, fadeout 0.5s 2.5s; }
+        @keyframes fadein { from {bottom: 0; opacity: 0;} to {bottom: 40px; opacity: 1;} }
+        @keyframes fadeout { from {bottom: 40px; opacity: 1;} to {bottom: 0; opacity: 0;} }
+
+        @media print { .no-print { display: none; } body { background: white; padding: 0; } .page { box-shadow: none; border: 1px solid #eee; margin-bottom: 0; page-break-after: always; border-radius: 0; } }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div id="toast">Thông báo</div>
+
+    <div class="max-w-4xl mx-auto">
+        <!-- Banner Hướng dẫn cho Giáo viên (Ẩn khi in) -->
+        <div class="no-print bg-blue-600 text-white p-4 rounded-xl mb-6 shadow-md">
+            <h3 class="font-bold mb-1 flex items-center gap-2">🚀 Hướng dẫn cho thầy/cô:</h3>
+            <p class="text-sm opacity-90">1. Lưu file này về máy. | 2. Gửi file cho học sinh qua Zalo/Email. | 3. Học sinh mở file, làm bài rồi nhấn "Lưu & Gửi cô".</p>
+        </div>
+
+        <!-- TRANG BÌA -->
+        <div class="page text-center">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-blue-900 mb-2">SỔ TAY CÔNG DÂN SỐ</h1>
+            <h2 class="text-xl text-blue-700 mb-8 font-bold">Trường Tiểu học Hòa Hiếu 2</h2>
+            <div class="space-y-6 max-w-sm mx-auto text-left bg-blue-50 p-6 rounded-2xl border border-blue-100">
+                <div><label class="font-bold text-blue-900 uppercase text-xs">Chủ nhân cuốn sổ:</label> <input type="text" id="main_name" placeholder="Nhập họ tên..."></div>
+                <div><label class="font-bold text-blue-900 uppercase text-xs">Lớp:</label> <input type="text" id="main_class" placeholder="Nhập lớp..."></div>
+            </div>
+            <div class="mt-12 flex justify-center">
+                <img src="https://cdn-icons-png.flaticon.com/512/3534/3534033.png" class="w-32 h-32 md:w-48 md:h-48" alt="Icon">
+            </div>
+        </div>
+
+        <!-- TRANG THÔNG TIN CÁ NHÂN -->
+        <div class="page">
+            <h2 class="header-title text-2xl">THÔNG TIN CÔNG DÂN SỐ NHÍ</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="space-y-4">
+                    <p><strong>Họ và tên:</strong> <input type="text" id="info_name"></p>
+                    <p><strong>Lớp:</strong> <input type="text" id="info_class"></p>
+                    <p><strong>Trường:</strong> <input type="text" value="Tiểu học Hòa Hiếu 2" readonly class="text-blue-700 font-bold"></p>
+                </div>
+                <div class="photo-slot border-2 border-dashed border-gray-300 rounded-xl h-40 flex items-center justify-center bg-gray-50 relative overflow-hidden">
+                    <input type="file" class="absolute inset-0 opacity-0 cursor-pointer z-10" onchange="previewImage(this, 'avatar')">
+                    <img id="avatar" src="" class="hidden w-full h-full object-cover">
+                    <span class="text-gray-400 text-sm">Nhấn để chọn ảnh chân dung</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- CHẶNG 1 -->
+        <div class="page">
+            <h2 class="header-title text-2xl">CHẶNG 1: NHẬN DIỆN THẾ GIỚI SỐ</h2>
+            <div class="mission-box">
+                <p class="font-bold text-blue-800 mb-2">Nhiệm vụ 1: Những đồ dùng công nghệ có kết nối Internet em thường dùng?</p>
+                <textarea id="c1_nv1" rows="2" placeholder="Ví dụ: Điện thoại của mẹ, máy tính bảng..."></textarea>
+            </div>
+            <div class="mission-box mt-4">
+                <p class="font-bold text-blue-800 mb-2">Nhiệm vụ 2: Mục đích sử dụng của các đồ dùng đó là gì?</p>
+                <textarea id="c1_nv2" rows="2" placeholder="Ví dụ: Em dùng để học Tiếng Anh, xem hoạt hình..."></textarea>
+            </div>
+        </div>
+
+        <!-- TỔNG KẾT & LƯU TRỮ -->
+        <div class="page bg-yellow-50 border-yellow-200">
+            <h2 class="header-title text-2xl border-yellow-200">TỔNG KẾT BÀI LÀM</h2>
+            <div id="save-status" class="hidden mb-6 p-4 bg-green-100 border border-green-300 rounded-xl text-green-800">
+                <p class="font-bold">✅ Đã lưu bài thành công!</p>
+                <p class="text-sm">ID bài làm: <span id="display-id" class="font-mono font-bold"></span></p>
+                <p class="text-xs mt-2 italic">* Thầy cô có thể dùng ID này để tìm bài của em.</p>
+            </div>
+            <p class="text-gray-600 mb-4 italic">Sau khi điền xong, em hãy nhấn nút "Lưu & Gửi bài" phía dưới nhé!</p>
+        </div>
+
+        <!-- THANH ĐIỀU KHIỂN -->
+        <div class="no-print sticky bottom-4 flex flex-wrap justify-center gap-3 py-4 px-6 bg-white/80 backdrop-blur-md shadow-2xl rounded-2xl border border-gray-200 z-50">
+            <button id="saveBtn" class="bg-green-600 text-white px-6 py-3 rounded-xl font-bold shadow-lg hover:bg-green-700 transition active:scale-95 flex items-center gap-2">
+                <span>💾</span> Lưu & Gửi bài
+            </button>
+            <button id="shareBtn" class="bg-blue-600 text-white px-6 py-3 rounded-xl font-bold shadow-lg hover:bg-blue-700 transition active:scale-95 flex items-center gap-2">
+                <span>🔗</span> Sao chép Link bài làm
+            </button>
+            <button onclick="window.print()" class="bg-gray-700 text-white px-6 py-3 rounded-xl font-bold shadow-lg hover:bg-gray-800 transition flex items-center gap-2">
+                <span>🖨️</span> In / Lưu PDF
+            </button>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, onAuthStateChanged, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'sotay-hoahieu2-v2';
+
+        let currentUser = null;
+        let documentId = new URLSearchParams(window.location.search).get('id') || null;
+
+        function showToast(msg) {
+            const t = document.getElementById("toast");
+            t.innerText = msg; t.className = "show";
+            setTimeout(() => { t.className = ""; }, 3000);
+        }
+
+        const initAuth = async () => {
+            if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                await signInWithCustomToken(auth, __initial_auth_token);
+            } else {
+                await signInAnonymously(auth);
+            }
+        };
+
+        onAuthStateChanged(auth, (user) => {
+            currentUser = user;
+            if (user && documentId) loadData(documentId);
+        });
+
+        initAuth();
+
+        async function loadData(id) {
+            if (!currentUser) return;
+            try {
+                const docSnap = await getDoc(doc(db, 'artifacts', appId, 'public', 'data', 'submissions', id));
+                if (docSnap.exists()) {
+                    const data = docSnap.data().content;
+                    Object.keys(data).forEach(key => {
+                        const el = document.getElementById(key);
+                        if (el) {
+                            if (el.type === 'checkbox') el.checked = data[key];
+                            else el.value = data[key];
+                        }
+                    });
+                    document.getElementById('display-id').innerText = id;
+                    document.getElementById('save-status').classList.remove('hidden');
+                    showToast("Đã tải dữ liệu bài làm!");
+                }
+            } catch (e) { console.error(e); }
+        }
+
+        window.saveData = async () => {
+            if (!currentUser) return showToast("Đang kết nối...");
+            const data = {};
+            document.querySelectorAll('input, textarea').forEach(el => {
+                if (el.id) data[el.id] = el.type === 'checkbox' ? el.checked : el.value;
+            });
+
+            if (!documentId) documentId = Math.random().toString(36).substring(2, 10).toUpperCase();
+
+            try {
+                await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'submissions', documentId), {
+                    content: data,
+                    updatedAt: new Date().toISOString(),
+                    studentName: document.getElementById('main_name').value || 'Ẩn danh'
+                });
+                document.getElementById('display-id').innerText = documentId;
+                document.getElementById('save-status').classList.remove('hidden');
+                showToast("Đã lưu bài! Em có thể sao chép link gửi cô.");
+            } catch (e) { showToast("Lỗi khi lưu bài."); }
+        };
+
+        window.copyLink = () => {
+            if (!documentId) return showToast("Em cần nhấn 'Lưu' trước.");
+            // Lưu ý: Nếu chạy file offline, link này sẽ không hoạt động nếu không có server.
+            // Giải pháp tốt nhất là cô upload file này lên hosting.
+            const url = window.location.href.split('?')[0] + "?id=" + documentId;
+            const input = document.createElement("input");
+            input.value = url;
+            document.body.appendChild(input);
+            input.select();
+            document.execCommand("copy");
+            document.body.removeChild(input);
+            showToast("Đã sao chép link gửi cô!");
+        };
+
+        document.getElementById('saveBtn').onclick = window.saveData;
+        document.getElementById('shareBtn').onclick = window.copyLink;
+    </script>
+
+    <script>
+        function previewImage(input, targetId) {
+            const file = input.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = document.getElementById(targetId);
+                    img.src = e.target.result;
+                    img.classList.remove('hidden');
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+        document.getElementById('main_name').oninput = (e) => document.getElementById('info_name').value = e.target.value;
+        document.getElementById('info_name').oninput = (e) => document.getElementById('main_name').value = e.target.value;
+    </script>
+</body>
+</html>
